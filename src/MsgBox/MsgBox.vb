@@ -9,38 +9,38 @@ Imports System.Text
 Public Class MsgBox
     'Heredo de WebControl
     Inherits System.Web.UI.WebControls.WebControl
-    'Implemento IPostBackEventHandler para poder enviar mensajes desde el código JavaScript
+    'Implemento IPostBackEventHandler para poder enviar mensajes desde el cï¿½digo JavaScript
     Implements IPostBackEventHandler
 
-    'Acá se guarda el mensaje a mostrar
+    'Acï¿½ se guarda el mensaje a mostrar
     Private _Message As String
-    'Acá se guarda la clave para poder identificar a que mensaje se responde.
+    'Acï¿½ se guarda la clave para poder identificar a que mensaje se responde.
     Private _Key As String
-    'Acá guardamos si se desea disparar el evento en el Si
+    'Acï¿½ guardamos si se desea disparar el evento en el Si
     Private _PostBackOnYes As Boolean
-    'Y aquí si se desea disparar el evento en el No
+    'Y aquï¿½ si se desea disparar el evento en el No
     Private _PostBackOnNo As Boolean
 
     'Definimos los eventos que puede disparar este control
     Public Event YesChoosed(ByVal sender As Object, ByVal Key As String)
     Public Event NoChoosed(ByVal sender As Object, ByVal Key As String)
 
-    'Este método se utiliza para mostrar un mensaje de confirmación.
+    'Este mï¿½todo se utiliza para mostrar un mensaje de confirmaciï¿½n.
     Public Sub ShowConfirmation(ByVal Message As String, ByVal Key As String, _
     ByVal PostBackOnYes As Boolean, ByVal PostBackOnNo As Boolean)
-        'El ÑaÑa es para identificar que es un mensaje de confirmación (ver Render)
-        _Message = "ÑaÑa" & Message
+        'El ï¿½aï¿½a es para identificar que es un mensaje de confirmaciï¿½n (ver Render)
+        _Message = "ï¿½aï¿½a" & Message
         _Key = Key
         _PostBackOnYes = PostBackOnYes
         _PostBackOnNo = PostBackOnNo
     End Sub
 
-    'Este método se usa para mostrar un mensaje simple
+    'Este mï¿½todo se usa para mostrar un mensaje simple
     Public Sub ShowMessage(ByVal Message As String)
         _Message = Message
     End Sub
 
-    'Preparamos el control para enviar la función javascript
+    'Preparamos el control para enviar la funciï¿½n javascript
     Protected Overrides Sub OnPreRender(ByVal e As EventArgs)
         If Not MyBase.Page.ClientScript.IsClientScriptBlockRegistered("MsgBox") Then
             'Registro todo el script del control
@@ -49,36 +49,35 @@ Public Class MsgBox
     End Sub
 
     Private Function FuncionJava1() As String
-        'Acá esta la clave de todo este ejemplo...
+        'Acï¿½ esta la clave de todo este ejemplo...
 
-        'Si no se dispara el evento en el Si, se vacía la variable.
+        'Si no se dispara el evento en el Si, se vacï¿½a la variable.
         Dim miPostBackOnYes As String = "MsgBoxTextoMensaje="""";"
         'Si no se dispara el evento en el No, se vacia la variable.
         Dim miPostBackOnNo As String = "MsgBoxTextoMensaje="""";"
 
-        'Dependiendo lo que se elija, hacemos referencia o no, a la función que ejecuta el postback.
-        'Además recordamos quien esta disparando el evento. (_Key)
+        'Dependiendo lo que se elija, hacemos referencia o no, a la funciï¿½n que ejecuta el postback.
+        'Ademï¿½s recordamos quien esta disparando el evento. (_Key)
         If _PostBackOnYes Then
-            'El .Net Framework guarda en miPostBackOnYes la llamada a la función
+            'El .Net Framework guarda en miPostBackOnYes la llamada a la funciï¿½n
             'javascript que dispara el evento
             miPostBackOnYes = Page.ClientScript.GetPostBackEventReference(Me, "Yes" & _Key)
         End If
         If _PostBackOnNo Then
-            'El .Net Framework guarda en miPostBackOnNo la llamada a la función
+            'El .Net Framework guarda en miPostBackOnNo la llamada a la funciï¿½n
             'javascript que dispara el evento
             miPostBackOnNo = Page.ClientScript.GetPostBackEventReference(Me, "No_" & _Key)
         End If
 
-        'Al cargar la pï¿½gina, la funciï¿½n verifica si hay un mensaje para mostrar.
-        'Si lo hay, muestra el cartel o la confirmaciï¿½n y luego vacï¿½a la variable.
-        'En el caso de confirmación se dispara la función java guardada en
-        'miPostBackOnYes ó en miPostBackOnNo
+        'Como se ve, se programa el evento onfocus del objeto window y se dispara la funciï¿½n.
+        'La funciï¿½n verifica si MsgBoxTextoMensaje esta vacï¿½a, si es asï¿½, no hace nada, de
+        'lo contrario muestra el cartel o la confirmaciï¿½n, y luego vacï¿½a la variable.
+        'En el caso de confirmaciï¿½n se dispara la funciï¿½n java guardada en
+        'miPostBackOnYes ï¿½ en miPostBackOnNo
         Return "<script language=""javascript""> " & _
            "var MsgBoxTipoMensaje; " & _
            "var MsgBoxTextoMensaje; " & _
-           "if (window.addEventListener) { window.addEventListener(""load"", MsgBoxMostrarMensaje, false); } " & _
-           "else if (window.attachEvent) { window.attachEvent(""onload"", MsgBoxMostrarMensaje); } " & _
-           "else { window.onload = MsgBoxMostrarMensaje; } " & _
+           "window.attachEvent(""onfocus"", MsgBoxMostrarMensaje); " & _
            "function MsgBoxMostrarMensaje() { " & _
            "if (MsgBoxTextoMensaje) { " & _
            "if (MsgBoxTextoMensaje != """") { " & _
@@ -96,10 +95,10 @@ Public Class MsgBox
     Protected Overrides Sub Render(ByVal writer As System.Web.UI.HtmlTextWriter)
         'Dibujamos el control
         If ModoDisenio(Me) Then
-            'Si estamos en tiempo diseño. Muestro el nombre del control.
+            'Si estamos en tiempo diseï¿½o. Muestro el nombre del control.
             writer.Write(Me.ID)
         Else
-            'Estamos en tiempo de ejecución. Envió el script con el contenido
+            'Estamos en tiempo de ejecuciï¿½n. Enviï¿½ el script con el contenido
             'de las variables de JavaScript que corresponda
 
             If _Message <> String.Empty Then
@@ -116,16 +115,16 @@ Public Class MsgBox
 
 
                 'Verifico el tipo de mensaje
-                If miSB.ToString.StartsWith("ÑaÑa") Then
-                    'Es un mensaje de confirmación. (confirm)
-                    'Envío solo el valor de las variables de JavaScript, la función
-                    ' se ejecutará cuando tome el foco la pagina. (Ver OnPreRender)
+                If miSB.ToString.StartsWith("ï¿½aï¿½a") Then
+                    'Es un mensaje de confirmaciï¿½n. (confirm)
+                    'Envï¿½o solo el valor de las variables de JavaScript, la funciï¿½n
+                    ' se ejecutarï¿½ cuando tome el foco la pagina. (Ver OnPreRender)
                     Me.Page.Response.Write("<script>MsgBoxTipoMensaje=1; MsgBoxTextoMensaje=""" + _
            miSB.ToString.Substring(4) + """;</script>")
                 Else
-                    'Es un mensaje común. (alert)
-                    'Envío solo el valor de las variables de JavaScript, la función
-                    ' se ejecutará cuando tome el foco la pagina. (Ver OnPreRender)
+                    'Es un mensaje comï¿½n. (alert)
+                    'Envï¿½o solo el valor de las variables de JavaScript, la funciï¿½n
+                    ' se ejecutarï¿½ cuando tome el foco la pagina. (Ver OnPreRender)
                     Me.Page.Response.Write("<script>MsgBoxTipoMensaje=2; MsgBoxTextoMensaje=""" + _
            miSB.ToString + """;</script>")
                 End If
@@ -134,7 +133,7 @@ Public Class MsgBox
         End If
     End Sub
 
-    'Función privada para verificar si el control esta en modo diseño.
+    'Funciï¿½n privada para verificar si el control esta en modo diseï¿½o.
     Private Shared Function ModoDisenio(ByVal QueControl As _
     System.Web.UI.WebControls.WebControl) As Boolean
         Dim DesignMode As Boolean = False
@@ -144,17 +143,17 @@ Public Class MsgBox
         Return DesignMode
     End Function
 
-    'Este método se ejecuta cuando el usuario clic en aceptar o cancelar.
+    'Este mï¿½todo se ejecuta cuando el usuario clic en aceptar o cancelar.
     Public Sub RaisePostBackEvent(ByVal eventArgument As String) _
     Implements IPostBackEventHandler.RaisePostBackEvent
         Select Case eventArgument.Substring(0, 3)
             Case "Yes"
-                'Si eligió Aceptar la primera parte del argumento es Yes (Ver FuncionJava1)
-                'Disparo el evento en la página. Le envío en "Key" quien hizo la llamada
+                'Si eligiï¿½ Aceptar la primera parte del argumento es Yes (Ver FuncionJava1)
+                'Disparo el evento en la pï¿½gina. Le envï¿½o en "Key" quien hizo la llamada
                 RaiseEvent YesChoosed(Me, eventArgument.Substring(3))
             Case "No_"
-                'Si eligió Aceptar la primera parte del argumento es No_ (Ver FuncionJava1)
-                'Disparo el evento en la página. Le envío en "Key" quien hizo la llamada
+                'Si eligiï¿½ Aceptar la primera parte del argumento es No_ (Ver FuncionJava1)
+                'Disparo el evento en la pï¿½gina. Le envï¿½o en "Key" quien hizo la llamada
                 RaiseEvent NoChoosed(Me, eventArgument.Substring(3))
         End Select
     End Sub
