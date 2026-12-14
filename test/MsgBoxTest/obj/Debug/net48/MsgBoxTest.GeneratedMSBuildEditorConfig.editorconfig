@@ -1,8 +1,0 @@
-is_global = true
-build_property.RootNamespace = MsgBoxTest
-build_property.ProjectDir = /home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/
-build_property.EnableComHosting = 
-build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.CsWinRTUseWindowsUIXamlProjections = false
-build_property.EffectiveAnalysisLevelStyle = 
-build_property.EnableCodeStyleSeverity = 
