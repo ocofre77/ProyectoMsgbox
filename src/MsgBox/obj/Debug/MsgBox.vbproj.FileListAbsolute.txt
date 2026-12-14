@@ -1,0 +1,10 @@
+C:/Proyectos/Produccion/Componentes/MsgBox/bin/MsgBox.dll
+C:/Proyectos/Produccion/Componentes/MsgBox/bin/MsgBox.pdb
+C:/Proyectos/Produccion/Componentes/MsgBox/obj/Debug/ResolveAssemblyReference.cache
+C:/Proyectos/Produccion/Componentes/MsgBox/obj/Debug/MsgBox.dll
+C:/Proyectos/Produccion/Componentes/MsgBox/obj/Debug/MsgBox.pdb
+/home/orlandocofre/labs/componentes/MsgBox/obj/Debug/MsgBox.dll
+/home/orlandocofre/labs/componentes/MsgBox/obj/Debug/MsgBox.pdb
+/home/orlandocofre/labs/componentes/MsgBox/bin/MsgBox.dll
+/home/orlandocofre/labs/componentes/MsgBox/bin/MsgBox.pdb
+/home/orlandocofre/labs/componentes/MsgBox/obj/Debug/MsgBox.vbproj.CoreCompileInputs.cache

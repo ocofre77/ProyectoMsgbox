@@ -1,0 +1,3 @@
+C:\Proyectos\Produccion\Componentes\MsgBox\bin\MsgBox.dll
+C:\Proyectos\Produccion\Componentes\MsgBox\obj\Release\ResolveAssemblyReference.cache
+C:\Proyectos\Produccion\Componentes\MsgBox\obj\Release\MsgBox.dll

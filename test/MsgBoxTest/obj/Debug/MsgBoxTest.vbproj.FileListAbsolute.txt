@@ -1,0 +1,12 @@
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/bin/MsgBoxTest.dll
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/bin/MsgBoxTest.pdb
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/bin/MsgBox.dll
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/bin/MsgBox.pdb
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.vbproj.AssemblyReference.cache
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.GeneratedMSBuildEditorConfig.editorconfig
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.AssemblyInfoInputs.cache
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.AssemblyInfo.vb
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.vbproj.CoreCompileInputs.cache
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.vbproj.Up2Date
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.dll
+/home/orlandocofre/labs/componentes/ProyectoMsgbox/test/MsgBoxTest/obj/Debug/MsgBoxTest.pdb
